@@ -1,0 +1,65 @@
+{
+  "name": "gnx-genie-3",
+  "version": "3.0.0-alpha.1",
+  "private": true,
+  "author": "GNXDev",
+  "description": "GNX Genie 3.0 — a local-first personal AI workspace.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/ai.test.cjs test/local-ai.test.cjs test/build.test.cjs",
+    "test:unit": "node --test test/ai.test.cjs test/build.test.cjs",
+    "test:ai:local": "node --test test/local-ai.test.cjs",
+    "dist": "npm run build && electron-builder --win nsis",
+    "audit": "npm audit --audit-level=high"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "latest",
+    "lucide-react": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "vite": "latest"
+  },
+  "overrides": {
+    "simple-git": "4.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "@vitejs/plugin-basic-ssl": "^2.3.0",
+    "electron": "latest",
+    "electron-builder": "latest",
+    "typescript": "latest"
+  },
+  "main": "electron/main.cjs",
+  "build": {
+    "appId": "com.gnx.genie.three",
+    "productName": "GNX Genie 3.0",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "electron/**",
+      "src/assets/gnx-genie.ico",
+      "package.json"
+    ],
+    "asar": true,
+    "npmRebuild": false,
+    "win": {
+      "target": "nsis",
+      "icon": "src/assets/gnx-genie.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
